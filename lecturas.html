@@ -8,5 +8,11 @@ var a=p.indexOf('<section class="tab" id="info">'),b=p.indexOf("</section>",a)+1
 var n='<section class="tab" id="info"><div class="card"><h2>⚖️ Importante</h2><ul><li>Es una lectura simbólica para reflexionar y pasarlo bien. No predice el futuro ni sustituye a un médico o a un consejero.</li><li>Solo para mayores de 18 años y para tu propia lectura.</li><li>Si te sientes mal o con ideas de hacerte daño, para y habla con alguien: en España, <b>112</b> (emergencias) o <b>024</b> (conducta suicida).</li></ul></div></section>';
 if(a>0){p=p.slice(0,a)+n+p.slice(b)}
 document.open();document.write(p);document.close();
+function f(){var q=new URLSearchParams(location.search).get("l");var s=q&&document.getElementById(q);if(!s||s.id==="inicio"||s.id==="info"||!s.classList.contains("tab"))return;
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});s.classList.add("on");
+var nv=document.querySelector("nav");if(nv)nv.style.display="none";
+var hp=document.querySelector("header p");if(hp)hp.textContent="Sigue los pasos: rellena, copia y pega en tu IA";
+var hd=document.querySelector("header");if(hd)hd.style.paddingBottom="30px"}
+f();window.addEventListener("load",f);
 }).catch(function(){document.body.innerHTML="No se pudo cargar. Vuelve a abrir el enlace."});
 </script></body></html>
