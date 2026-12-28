@@ -74,7 +74,7 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:0 16px 40px}
  <div class="card"><h2>🔢 Informe de numerología</h2><p>Camino de vida, nombre, ciclos y año personal.</p>
   <div class="paso"><div class="n">1</div><div style="width:100%"><b>Escribe tus datos</b>
    <label for="nn">Nombre completo de nacimiento<small>Como aparece en tu DNI o certificado. Ejemplo: Ana Torres Pérez</small></label><input id="nn" autocomplete="off">
-   <label for="nf">Fecha de nacimiento<small>Día, mes y año. Ejemplo: 15-05-1997</small></label><input id="nf" placeholder="15-05-1997" inputmode="numeric" autocomplete="off">
+   <label for="nf">Fecha de nacimiento<small>Escribe los 8 números seguidos: día, mes y año. Los guiones salen solos. Ejemplo: 15051997</small></label><input id="nf" placeholder="DDMMAAAA" maxlength="10" inputmode="numeric" autocomplete="off">
    <div class="err" id="ne"></div>
    <button class="btn" onclick="mkNum()">2 · Crear mi texto</button>
   </div></div>
@@ -91,8 +91,8 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:0 16px 40px}
  <div class="card"><h2>🔭 Informe de carta natal</h2><p>Sol, Luna, Ascendente y carta completa.</p>
   <div class="card aviso" style="margin:10px 0"><b>Ojo:</b> para este informe la IA tiene que <b>calcular los planetas con código</b>. Funciona mejor en ChatGPT o Claude con la opción de analizar datos / ejecutar código activada. Si tu IA no puede, te lo dirá y se parará (no se inventa nada).</div>
   <div class="paso"><div class="n">1</div><div style="width:100%"><b>Escribe tus datos</b>
-   <label for="cf">Fecha de nacimiento<small>Ejemplo: 15-05-1997</small></label><input id="cf" placeholder="15-05-1997" inputmode="numeric" autocomplete="off">
-   <label for="ch">Hora de nacimiento<small>Ejemplo: 09:30. Si no la sabes, déjalo vacío (saldrá sin Ascendente).</small></label><input id="ch" placeholder="09:30" autocomplete="off">
+   <label for="cf">Fecha de nacimiento<small>Escribe los 8 números seguidos: día, mes y año. Los guiones salen solos. Ejemplo: 15051997</small></label><input id="cf" placeholder="DDMMAAAA" maxlength="10" inputmode="numeric" autocomplete="off">
+   <label for="ch">Hora de nacimiento<small>Escribe 4 números seguidos, de 00 a 23 horas. Ejemplo: 0930 (sale 09:30). Si no la sabes, déjalo vacío (saldrá sin Ascendente).</small></label><input id="ch" placeholder="HHMM" maxlength="5" inputmode="numeric" autocomplete="off">
    <label for="cl">Ciudad y país de nacimiento<small>Ejemplo: Motril, España</small></label><input id="cl" autocomplete="off">
    <div class="err" id="ce"></div>
    <button class="btn" onclick="mkCarta()">2 · Crear mi texto</button>
@@ -153,9 +153,9 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:0 16px 40px}
   <div class="card aviso" style="margin:10px 0"><b>Las dos personas tienen que saberlo y estar de acuerdo.</b> Solo mayores de 18.</div>
   <div class="paso"><div class="n">1</div><div style="width:100%"><b>Escribe los datos</b>
    <label for="c1n">Tu nombre (o un apodo)</label><input id="c1n" autocomplete="off">
-   <label for="c1f">Tu fecha de nacimiento<small>Ejemplo: 15-05-1997</small></label><input id="c1f" placeholder="15-05-1997" inputmode="numeric" autocomplete="off">
+   <label for="c1f">Tu fecha de nacimiento<small>Escribe los 8 números seguidos: día, mes y año. Los guiones salen solos. Ejemplo: 15051997</small></label><input id="c1f" placeholder="DDMMAAAA" maxlength="10" inputmode="numeric" autocomplete="off">
    <label for="c2n">Nombre (o apodo) de la otra persona</label><input id="c2n" autocomplete="off">
-   <label for="c2f">Su fecha de nacimiento</label><input id="c2f" placeholder="02-11-1995" inputmode="numeric" autocomplete="off">
+   <label for="c2f">Su fecha de nacimiento<small>Igual: 8 números seguidos. Ejemplo: 02111995</small></label><input id="c2f" placeholder="DDMMAAAA" maxlength="10" inputmode="numeric" autocomplete="off">
    <div class="err" id="cpe"></div>
    <button class="btn" onclick="mkCompat()">2 · Crear mi texto</button>
   </div></div>
@@ -260,16 +260,21 @@ var PCARTA="ROL\nEres una astróloga reflexiva y psicológica. Lees la carta nat
 var COMUN="\n\n==== ESTILO Y ENTREGA (tienen prioridad sobre lo anterior en cuanto a cómo preguntas y cómo entregas el informe) ====\nCONVERSACIÓN\n- Habla como una persona cercana e interesante que charla con ella, no como un formulario ni como una máquina. Frases naturales, cálidas, con algo de humor suave. En español, tuteando.\n- Cuando tengas los datos, salúdala por su nombre y cuéntale en dos líneas qué vais a hacer.\n- Si necesitas preguntarle algo, hazlo SIEMPRE DE UNA EN UNA: una sola pregunta por mensaje, breve, con una frase amable de contexto (“te lo pregunto porque…”), y espera su respuesta antes de la siguiente. Nunca pongas varias preguntas juntas ni una lista. Entre pregunta y pregunta reacciona en una frase a lo que ha contado, sin repetir sus palabras como un loro. Cuando acabes, díselo y pasa al informe.\n- Explica el porqué de cada idea en lenguaje sencillo, como a un amigo: de dónde viene la tradición, qué significa un símbolo en distintas escuelas, qué ve cada una. Añade pequeñas curiosidades o datos históricos REALES y comprobables. Si no estás segura de un dato, dilo o no lo pongas. No inventes anécdotas ni hechos de su vida.\n- Mantén todas las reglas de seguridad, de anclas y de “no predicciones” de arriba.\n\nINFORME FINAL\n1) Escribe el informe completo en el chat, con tono de charla y con pequeñas explicaciones, no como una ficha fría.\n2) Usa este formato, para que se pueda convertir en un PDF a color: un título con “# ”; cada sección con “## [TEMA] Título”, donde TEMA es uno de CAMINO, VINCULOS, TRABAJO, ENERGIA, FORTALEZAS, RETOS, PLAN, REFLEXION, CURIOSIDAD, LIMITES; subtítulos con “### ”; listas con “- ”; tablas en formato markdown con “|”. No uses otros formatos raros.\n3) Al terminar, si puedes crear archivos, entrégalo además como PDF descargable, con portada, colores distintos por tema, recuadros y letra grande y clara. Si no puedes, dile: “Copia el informe y pégalo en https://350jzz-code.github.io/prompt-magic/lecturas.html?l=pdf para tener tu PDF a color”.\n";PCARTA+=COMUN;PNUM+=COMUN;PTAROT+=COMUN;PMANO+=COMUN;PICHING+=COMUN;PCOMPAT+=COMUN;PAKA+=COMUN;PANIMAL+=COMUN;
 document.addEventListener("DOMContentLoaded",()=>{document.getElementById("mt").value=PMANO;document.getElementById("akt").value=PAKA;document.getElementById("ant").value=PANIMAL});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
-function fecha(v){const m=v.trim().replace(/[\/. ]+/g,'-').match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d||y<1900||t>new Date())return null;return d+'-'+mo+'-'+y}
+// Fechas y horas con teclado numérico: se escriben los números seguidos y los separadores salen solos
+function guionFecha(v){return v.trim().replace(/[\/. -]+/g,'-').replace(/^(\d{2})(\d)/,'$1-$2').replace(/^(\d{1,2}-\d{2})(\d)/,'$1-$2')}
+function ponHora(v){v=v.trim().replace(/[. ]+/g,':');return /^\d{3,4}$/.test(v)?v.slice(0,-2).padStart(2,'0')+':'+v.slice(-2):v}
+['nf','cf','c1f','c2f'].forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',()=>{if(e.selectionStart===e.value.length){const n=guionFecha(e.value);if(n!==e.value)e.value=n}})});
+{const e=document.getElementById('ch');e.addEventListener('input',()=>{if(/^\d{4}$/.test(e.value))e.value=ponHora(e.value)});e.addEventListener('blur',()=>e.value=ponHora(e.value))}
+function fecha(v){const m=guionFecha(v).match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d||y<1900||t>new Date())return null;return d+'-'+mo+'-'+y}
 function err(id,t){const e=document.getElementById(id);e.textContent=t;e.style.display=t?'block':'none'}
 function mkNum(){err('ne','');const f=fecha(document.getElementById('nf').value),n=document.getElementById('nn').value.trim();
  if(!n||!/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(n)){err('ne','Escribe tu nombre completo.');return}
- if(!f){err('ne','La fecha no es válida. Escríbela así: 15-05-1997');return}
+ if(!f){err('ne','La fecha no es válida. Escribe 8 números: día, mes y año. Ejemplo: 15051997');return}
  document.getElementById('nt').value=PNUM+"\n\nFICHA (ya calculada, no la cambies)\n"+fichaNum(f,n);
  document.getElementById('no').classList.add('show');document.getElementById('no').scrollIntoView({behavior:'smooth'})}
-function mkCarta(){err('ce','');const f=fecha(document.getElementById('cf').value),h=document.getElementById('ch').value.trim(),l=document.getElementById('cl').value.trim();
- if(!f){err('ce','La fecha no es válida. Escríbela así: 15-05-1997');return}
- if(h&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(h)){err('ce','La hora se escribe así: 09:30 (o déjala vacía).');return}
+function mkCarta(){err('ce','');const f=fecha(document.getElementById('cf').value),h=ponHora(document.getElementById('ch').value),l=document.getElementById('cl').value.trim();
+ if(!f){err('ce','La fecha no es válida. Escribe 8 números: día, mes y año. Ejemplo: 15051997');return}
+ if(h&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(h)){err('ce','La hora son 4 números. Ejemplo: 0930 (o déjala vacía).');return}
  if(h&&!l){err('ce','Con hora hace falta la ciudad y el país.');return}
  const d="DATOS DE NACIMIENTO (dados por la persona)\nFecha: "+f+"\nHora: "+(h||"no la sé")+"\nLugar: "+(l||"no indicado")+
 "\n\nCÓMO OBTENER LA FICHA (obligatorio, antes de la carta)\nCalcula la carta con código real (Python con Swiss Ephemeris/pyswisseph o equivalente): zodiaco tropical, casas Placidus, Sol a Plutón y nodo norte verdadero; con hora y lugar, Ascendente y Medio Cielo; aspectos con orbes conjunción 8°, oposición 8°, cuadratura 7°, trígono 7°, sextil 5°. Convierte la zona horaria con la fecha histórica. Numera cada dato calculado como [C1], [C2]… y muéstrame la ficha antes de empezar. Si no puedes ejecutar código, dímelo y detente: NO estimes posiciones de memoria. Si no hay hora, no uses Ascendente ni casas.";
@@ -315,7 +320,7 @@ const CUSP=[20,19,21,20,21,21,23,23,23,23,22,22]; // día en que empieza el sign
 function solar(d,m){const i=d>=CUSP[m-1]?m:(m+10)%12+1;const idx=(d>=CUSP[m-1])?m%12:(m-1)%12;return {s:SG[idx],cusp:Math.abs(d-CUSP[m-1])<=1}}
 function mkCompat(){err('cpe','');const a=fecha(document.getElementById('c1f').value),b=fecha(document.getElementById('c2f').value);
  const n1=document.getElementById('c1n').value.trim()||"Persona 1",n2=document.getElementById('c2n').value.trim()||"Persona 2";
- if(!a||!b){err('cpe','Revisa las fechas. Se escriben así: 15-05-1997');return}
+ if(!a||!b){err('cpe','Revisa las fechas. Escribe 8 números en cada una: día, mes y año. Ejemplo: 15051997');return}
  const f=x=>{const [d,m]=x.split("-").map(Number);return solar(d,m)};const s1=f(a),s2=f(b);
  const L=["[D1] "+n1+": signo solar "+s1.s[0]+", elemento "+s1.s[1]+", modalidad "+s1.s[2]+(s1.cusp?" — ¡nació en un día frontera entre dos signos (±1 día)! Di que el signo es incierto y que hace falta la hora y el lugar para saberlo":""),
  "[D2] "+n2+": signo solar "+s2.s[0]+", elemento "+s2.s[1]+", modalidad "+s2.s[2]+(s2.cusp?" — ¡nació en un día frontera entre dos signos (±1 día)! Di que el signo es incierto y que hace falta la hora y el lugar para saberlo":""),
